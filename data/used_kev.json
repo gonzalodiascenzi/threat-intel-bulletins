@@ -1944,6 +1944,11 @@
       "cve_id": "CVE-2025-59230",
       "drafted_at": "2026-12-12",
       "path": "threat-intel/kev/CVE-2025-59230.md"
+    },
+    {
+      "cve_id": "CVE-2016-7836",
+      "drafted_at": "2026-12-12",
+      "path": "threat-intel/kev/CVE-2016-7836.md"
     }
   ]
 }
