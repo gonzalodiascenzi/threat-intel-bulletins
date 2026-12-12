@@ -1949,6 +1949,11 @@
       "cve_id": "CVE-2016-7836",
       "drafted_at": "2026-12-12",
       "path": "threat-intel/kev/CVE-2016-7836.md"
+    },
+    {
+      "cve_id": "CVE-2021-43798",
+      "drafted_at": "2026-12-12",
+      "path": "threat-intel/kev/CVE-2021-43798.md"
     }
   ]
 }
