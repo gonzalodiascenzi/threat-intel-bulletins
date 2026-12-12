@@ -1954,6 +1954,11 @@
       "cve_id": "CVE-2021-43798",
       "drafted_at": "2026-12-12",
       "path": "threat-intel/kev/CVE-2021-43798.md"
+    },
+    {
+      "cve_id": "CVE-2025-27915",
+      "drafted_at": "2026-12-12",
+      "path": "threat-intel/kev/CVE-2025-27915.md"
     }
   ]
 }
