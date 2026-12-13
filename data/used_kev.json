@@ -1974,6 +1974,11 @@
       "cve_id": "CVE-2021-43226",
       "drafted_at": "2026-12-13",
       "path": "threat-intel/kev/CVE-2021-43226.md"
+    },
+    {
+      "cve_id": "CVE-2013-3918",
+      "drafted_at": "2026-12-13",
+      "path": "threat-intel/kev/CVE-2013-3918.md"
     }
   ]
 }
