@@ -1,4 +1,4 @@
-name: GreenProof — borrador semanal de writeup
+name: threat-intel-bulletins — borrador semanal de writeup
 
 on:
   schedule:
@@ -13,7 +13,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: greenproof-draft
+  group: writeup-semanal
   cancel-in-progress: false
 
 jobs:
@@ -44,7 +44,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          CVE_ID=$(cat .greenproof_current_cve.txt)
+          CVE_ID=$(cat .cve_actual.txt)
           BRANCH="writeup/${CVE_ID,,}"
 
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
@@ -52,7 +52,7 @@ jobs:
             exit 0
           fi
 
-          git config user.name "greenproof-bot"
+          git config user.name "bulletins-bot"
           git config user.email "88945030+gonzalodiascenzi@users.noreply.github.com"
 
           git checkout -b "$BRANCH"
