@@ -1984,6 +1984,11 @@
       "cve_id": "CVE-2011-3402",
       "drafted_at": "2026-12-13",
       "path": "threat-intel/kev/CVE-2011-3402.md"
+    },
+    {
+      "cve_id": "CVE-2010-3765",
+      "drafted_at": "2026-12-14",
+      "path": "threat-intel/kev/CVE-2010-3765.md"
     }
   ]
 }
