@@ -39,7 +39,7 @@ def load_json(path, default):
 
 
 def fetch_kev():
-    headers = {"User-Agent": "greenproof/0.1 (+https://github.com/)"}
+    headers = {"User-Agent": "threat-intel-bulletins/0.1 (+https://github.com/)"}
     req = urllib.request.Request(KEV_URL, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))

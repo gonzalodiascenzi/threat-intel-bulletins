@@ -152,7 +152,7 @@ def build_facts(config, cursor):
             continue
         text = (
             f"El CVE {cid} fue agregado al catálogo KEV (Known Exploited "
-            f"Vulnerabilities) de CISA — GreenProof lo registró el "
+            f"Vulnerabilities) de CISA — threat-intel-bulletins lo registró el "
             f"{entry.get('drafted_at', 'fecha sin registrar')}."
         )
         add_fact("kev", text, KEV_CATALOG_URL, natural_id=cid, label="CISA KEV Catalog")
@@ -175,16 +175,16 @@ def build_facts(config, cursor):
     total_kev = len(kev_state.get("used", []))
     total_apt = len(apt_state.get("used", []))
     stat_text = (
-        f"A la fecha, GreenProof lleva {total_cve} writeup(s) de CVE "
+        f"A la fecha, threat-intel-bulletins lleva {total_cve} writeup(s) de CVE "
         f"mergeado(s), {total_kev} alerta(s) KEV generada(s) y {total_apt} "
         f"perfil(es) de actor publicado(s)."
     )
     add_fact(
         "stat",
         stat_text,
-        "https://github.com/gonzalodiascenzi/greenproof/tree/main/threat-intel",
+        "https://github.com/gonzalodiascenzi/threat-intel-bulletins/tree/main/threat-intel",
         natural_id=None,
-        label="GreenProof — registro del proyecto",
+        label="threat-intel-bulletins — registro del proyecto",
     )
 
     return facts, meta

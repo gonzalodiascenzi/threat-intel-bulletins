@@ -1,20 +1,20 @@
-# GreenProof — MVP (track ciberseguridad)
+# threat-intel-bulletins — MVP (track ciberseguridad)
 
 Genera contenido real de seguridad (writeups de CVEs, alertas de explotación
 activa, perfiles de actores) a partir de fuentes públicas — NVD, CISA KEV,
 MITRE ATT&CK — y lo commitea con la fecha real de hoy. Nada de fechas
 manuales al pasado, nada de commits vacíos, nada de texto inventado: todo lo
-que dice GreenProof está citado a una fuente pública verificable.
+que dice threat-intel-bulletins está citado a una fuente pública verificable.
 
 Hay tres automatizaciones, con criterios distintos de cuándo algo "cuenta":
 
-- **Writeup profundo de CVE** (`greenproof.yml`): abre un PR. Vos completás
+- **Writeup profundo de CVE** (`writeup-semanal.yml`): abre un PR. Vos completás
   tu propio análisis y mergeás — ese merge es el commit real.
-- **Señales automáticas** (`greenproof-intel.yml`): alertas KEV, perfiles de
+- **Señales automáticas** (`senales-automaticas.yml`): alertas KEV, perfiles de
   actor y actualizaciones de writeups ya mergeados. Van directo a `main`,
   sin PR, porque no tienen ninguna interpretación agregada por el bot — son
   cita textual de una fuente pública. Ver más abajo.
-- **Boletín de inteligencia** (`greenproof-bulletin.yml`): un modelo de IA
+- **Boletín de inteligencia** (`boletin-inteligencia.yml`): un modelo de IA
   redacta un resumen corto a partir de hechos que las dos automatizaciones
   de arriba ya verificaron — nunca investiga por su cuenta, y un validador
   automático descarta el boletín entero si el modelo inventa un dato. Ver
@@ -45,7 +45,7 @@ Corre una vez por día (`commits_per_week: 7` en `config.yml`).
 
 ## 2. Señales automáticas (KEV / APT / enrichment)
 
-`greenproof-intel.yml` corre 5 veces por día. En cada corrida intenta, en
+`senales-automaticas.yml` corre 5 veces por día. En cada corrida intenta, en
 este orden, **una sola cosa real** — nunca relleno artificial para completar
 un número:
 
@@ -68,7 +68,7 @@ Si ninguna de las tres tiene material real para esa corrida, el workflow
 termina en verde sin commitear nada. Por eso "hasta 6 commits reales por
 día" (1 del writeup profundo + hasta 5 de acá) es un techo, no una promesa
 fija — algunos días va a haber menos, porque las fuentes públicas no
-generan noticia todos los días, y GreenProof no inventa una para rellenar.
+generan noticia todos los días, y threat-intel-bulletins no inventa una para rellenar.
 
 Estos tres tipos de contenido van directo a `main` sin pasar por PR porque
 no requieren tu criterio para ser correctos: son citas textuales de un
@@ -108,12 +108,12 @@ commitea nada** — el validador rechaza el boletín entero, no intenta
 "arreglarlo". Se guarda en `threat-intel/bulletins/<fecha>.md`.
 
 Corre 1 vez por día, media hora después de la última corrida de señales
-automáticas (`greenproof-bulletin.yml`, cron separado del resto).
+automáticas (`boletin-inteligencia.yml`, cron separado del resto).
 
 **Este es el único track que depende de un servicio externo pago.** Sin el
 secret `ANTHROPIC_API_KEY` configurado, el workflow corre pero el script
 sale con código `3` (no hace nada, no falla) — ver el paso 6 del Setup. El
-resto de GreenProof (los dos tracks anteriores) sigue funcionando igual,
+resto de threat-intel-bulletins (los dos tracks anteriores) sigue funcionando igual,
 gratis, sin este secret.
 
 ## Setup
@@ -125,14 +125,14 @@ gratis, sin este secret.
    limit es más bajo (igual alcanza), con key es más alto y más estable.
    Si la conseguís, agregala como secret del repo: **Settings → Secrets
    and variables → Actions → New repository secret**, nombre `NVD_API_KEY`.
-   Solo la usa `greenproof.yml`; `greenproof-intel.yml` no la necesita (CISA
+   Solo la usa `writeup-semanal.yml`; `senales-automaticas.yml` no la necesita (CISA
    y MITRE son de acceso público, sin key).
 
 3. **Habilitá Pull Requests desde Actions**: en **Settings → Actions →
    General → Workflow permissions**, marcá "Read and write permissions" y
    "Allow GitHub Actions to create and approve pull requests". Sin esto,
-   `gh pr create` (en `greenproof.yml`) falla con un error de permisos —
-   `greenproof-intel.yml` y `greenproof-bulletin.yml` solo necesitan el
+   `gh pr create` (en `writeup-semanal.yml`) falla con un error de permisos —
+   `senales-automaticas.yml` y `boletin-inteligencia.yml` solo necesitan el
    "Read and write", ya que ninguno de los dos abre PRs.
 
 4. **(Opcional) Habilitá el boletín de inteligencia**: creá una API key en
@@ -140,7 +140,7 @@ gratis, sin este secret.
    **Settings → Secrets and variables → Actions → New repository secret**,
    nombre `ANTHROPIC_API_KEY`. Cada corrida hace como mucho **una** llamada
    a la API (1 vez por día, y solo si hay hechos nuevos que reportar), así
-   que el costo queda acotado. Sin este secret, `greenproof-bulletin.yml`
+   que el costo queda acotado. Sin este secret, `boletin-inteligencia.yml`
    sigue corriendo pero no hace nada — no falla, no factura. El modelo
    usado está en `config.yml` (`bulletin_model`) — confirmá en
    <https://docs.claude.com/en/docs/about-claude/models> qué id está
@@ -153,10 +153,10 @@ gratis, sin este secret.
    hacen los otros dos.
 
 6. **Si querés otra cadencia**, ajustá los cron de
-   `.github/workflows/greenproof.yml` (`- cron: "0 13 * * *"`, formato
-   `min hora díaDelMes mes díaDeLaSemana`, UTC), de `greenproof-intel.yml`
+   `.github/workflows/writeup-semanal.yml` (`- cron: "0 13 * * *"`, formato
+   `min hora díaDelMes mes díaDeLaSemana`, UTC), de `senales-automaticas.yml`
    (`- cron: "0 11,14,17,20,23 * * *"`, admite varias horas separadas por
-   coma) y de `greenproof-bulletin.yml` (`- cron: "30 23 * * *"`). Si
+   coma) y de `boletin-inteligencia.yml` (`- cron: "30 23 * * *"`). Si
    cambiás la cadencia del writeup profundo, actualizá también
    `commits_per_week` en `config.yml` para que quede documentado.
 
@@ -183,7 +183,7 @@ impreso en la salida.
 ## Estructura
 
 ```
-greenproof-mvp/
+threat-intel-bulletins/
 ├─ config.yml                            # track, cadencia, paths de cada cola/estado
 ├─ data/
 │  ├─ notable_cves.json                  # cola curada de CVEs conocidos (editable)
@@ -210,9 +210,9 @@ greenproof-mvp/
 │  ├─ apt/<GROUP-ID>.md                  # perfiles de actor (commit directo)
 │  └─ bulletins/<fecha>.md               # boletines de inteligencia (commit directo)
 └─ .github/workflows/
-   ├─ greenproof.yml                     # writeup profundo — abre PR
-   ├─ greenproof-intel.yml               # señales automáticas — commit directo
-   └─ greenproof-bulletin.yml            # boletín de inteligencia — commit directo
+   ├─ writeup-semanal.yml                     # writeup profundo — abre PR
+   ├─ senales-automaticas.yml               # señales automáticas — commit directo
+   └─ boletin-inteligencia.yml            # boletín de inteligencia — commit directo
 ```
 
 ## Qué NO hace (a propósito)
@@ -243,7 +243,7 @@ greenproof-mvp/
   para no arriesgar una atribución no verificada).
 - Descubrimiento en vivo para `known_apts.json`, igual al que ya tiene
   `fetch_cve.py` con la NVD — hoy la cola de actores es una lista curada
-  finita (23 grupos); cuando se agote, esa rama de `greenproof-intel.yml`
+  finita (23 grupos); cuando se agote, esa rama de `senales-automaticas.yml`
   deja de aportar hasta que se sume manualmente más.
 - Dashboard simple (racha, cobertura por año/vendor/actor) usando los
   archivos de estado como fuente de datos.
@@ -260,5 +260,5 @@ palabra vetada, para confirmar que el validador los rechaza (exit 1) sin
 commitear nada. Los runners de GitHub Actions sí tienen salida a internet
 normal, así que el fetch en vivo (NVD, CISA, Anthropic) debería funcionar
 ahí sin cambios — de todas formas, corré cada workflow manualmente (paso 5
-del setup) antes de confiar en el cron, sobre todo `greenproof-bulletin.yml`
+del setup) antes de confiar en el cron, sobre todo `boletin-inteligencia.yml`
 la primera vez que cargues el secret.

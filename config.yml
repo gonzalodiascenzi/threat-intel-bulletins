@@ -1,6 +1,6 @@
-# Configuración de GreenProof.
+# Configuración de threat-intel-bulletins.
 # Si cambiás commits_per_week, actualizá también los días de cron en
-# .github/workflows/greenproof.yml para que coincidan (ver README).
+# .github/workflows/writeup-semanal.yml para que coincidan (ver README).
 
 track: cybersec
 commits_per_week: 7

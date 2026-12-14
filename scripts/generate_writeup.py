@@ -22,7 +22,7 @@ def load_config():
 def main():
     config = load_config()
 
-    with open(os.path.join(ROOT, ".greenproof_cve_data.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, ".cve_data.json"), encoding="utf-8") as f:
         data = json.load(f)
 
     data["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
