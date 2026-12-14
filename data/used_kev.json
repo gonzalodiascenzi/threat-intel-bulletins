@@ -1989,6 +1989,11 @@
       "cve_id": "CVE-2010-3765",
       "drafted_at": "2026-12-14",
       "path": "threat-intel/kev/CVE-2010-3765.md"
+    },
+    {
+      "cve_id": "CVE-2025-61882",
+      "drafted_at": "2026-12-14",
+      "path": "threat-intel/kev/CVE-2025-61882.md"
     }
   ]
 }
