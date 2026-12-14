@@ -1,6 +1,6 @@
-name: GreenProof — boletín de inteligencia (deep research acotado)
+name: threat-intel-bulletins — boletín de inteligencia (deep research acotado)
 
-# Tercer track, separado a propósito de greenproof-intel.yml: este es el
+# Tercer track, separado a propósito de senales-automaticas.yml: este es el
 # único que depende de una API externa paga (Anthropic) y de un secret que
 # vos tenés que cargar. Así el resto del sistema (100% gratis, sin
 # dependencias externas) sigue andando igual aunque todavía no lo
@@ -25,7 +25,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: greenproof-bulletin
+  group: boletin-inteligencia
   cancel-in-progress: false
 
 jobs:
@@ -48,7 +48,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          # Mismo motivo que en greenproof-intel.yml: GitHub Actions invoca
+          # Mismo motivo que en senales-automaticas.yml: GitHub Actions invoca
           # bash con -e por default en los steps `run:`, así que si no lo
           # desactivamos acá, el script cortaría apenas gen_bulletin.py
           # devuelve su exit 3 normal ("nada nuevo" / "falta el secret")
@@ -71,7 +71,7 @@ jobs:
         if: steps.run.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          git config user.name "greenproof-bot"
+          git config user.name "bulletins-bot"
           git config user.email "88945030+gonzalodiascenzi@users.noreply.github.com"
 
           git add -A

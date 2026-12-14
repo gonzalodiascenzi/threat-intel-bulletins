@@ -1914,6 +1914,81 @@
       "cve_id": "CVE-2026-105519",
       "drafted_at": "2026-12-11",
       "path": "threat-intel/kev/CVE-2026-105519.md"
+    },
+    {
+      "cve_id": "CVE-2026-144435",
+      "drafted_at": "2026-12-11",
+      "path": "threat-intel/kev/CVE-2026-144435.md"
+    },
+    {
+      "cve_id": "CVE-2026-131530",
+      "drafted_at": "2026-12-11",
+      "path": "threat-intel/kev/CVE-2026-131530.md"
+    },
+    {
+      "cve_id": "CVE-2025-47827",
+      "drafted_at": "2026-12-11",
+      "path": "threat-intel/kev/CVE-2025-47827.md"
+    },
+    {
+      "cve_id": "CVE-2026-140097",
+      "drafted_at": "2026-12-11",
+      "path": "threat-intel/kev/CVE-2026-140097.md"
+    },
+    {
+      "cve_id": "CVE-2025-24990",
+      "drafted_at": "2026-12-12",
+      "path": "threat-intel/kev/CVE-2025-24990.md"
+    },
+    {
+      "cve_id": "CVE-2025-59230",
+      "drafted_at": "2026-12-12",
+      "path": "threat-intel/kev/CVE-2025-59230.md"
+    },
+    {
+      "cve_id": "CVE-2016-7836",
+      "drafted_at": "2026-12-12",
+      "path": "threat-intel/kev/CVE-2016-7836.md"
+    },
+    {
+      "cve_id": "CVE-2021-43798",
+      "drafted_at": "2026-12-12",
+      "path": "threat-intel/kev/CVE-2021-43798.md"
+    },
+    {
+      "cve_id": "CVE-2025-27915",
+      "drafted_at": "2026-12-12",
+      "path": "threat-intel/kev/CVE-2025-27915.md"
+    },
+    {
+      "cve_id": "CVE-2021-22555",
+      "drafted_at": "2026-12-13",
+      "path": "threat-intel/kev/CVE-2021-22555.md"
+    },
+    {
+      "cve_id": "CVE-2010-3962",
+      "drafted_at": "2026-12-13",
+      "path": "threat-intel/kev/CVE-2010-3962.md"
+    },
+    {
+      "cve_id": "CVE-2021-43226",
+      "drafted_at": "2026-12-13",
+      "path": "threat-intel/kev/CVE-2021-43226.md"
+    },
+    {
+      "cve_id": "CVE-2013-3918",
+      "drafted_at": "2026-12-13",
+      "path": "threat-intel/kev/CVE-2013-3918.md"
+    },
+    {
+      "cve_id": "CVE-2011-3402",
+      "drafted_at": "2026-12-13",
+      "path": "threat-intel/kev/CVE-2011-3402.md"
+    },
+    {
+      "cve_id": "CVE-2010-3765",
+      "drafted_at": "2026-12-14",
+      "path": "threat-intel/kev/CVE-2010-3765.md"
     }
   ]
 }

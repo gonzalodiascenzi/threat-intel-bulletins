@@ -2,7 +2,7 @@
 """
 Elige el próximo CVE de la cola que todavía no se usó, trae su información
 real desde la API de la NVD, y deja los datos normalizados en
-.greenproof_cve_data.json para que generate_writeup.py los consuma.
+.cve_data.json para que generate_writeup.py los consuma.
 
 No inventa nada: si la NVD no tiene un campo, queda como None y el template
 lo marca como "sin dato" en vez de rellenarlo con algo falso.
@@ -63,7 +63,7 @@ def find_fresh_cve(used_ids, api_key=None):
         "resultsPerPage": 2000,
     }
     url = f"{NVD_ENDPOINT}?{urllib.parse.urlencode(params)}"
-    headers = {"User-Agent": "greenproof/0.1 (+https://github.com/)"}
+    headers = {"User-Agent": "threat-intel-bulletins/0.1 (+https://github.com/)"}
     if api_key:
         headers["apiKey"] = api_key
 
@@ -109,7 +109,7 @@ RETRYABLE_5XX = (500, 502, 503, 504)
 
 def fetch_from_nvd(cve_id, api_key=None, retries=3):
     url = f"{NVD_ENDPOINT}?cveId={cve_id}"
-    headers = {"User-Agent": "greenproof/0.1 (+https://github.com/)"}
+    headers = {"User-Agent": "threat-intel-bulletins/0.1 (+https://github.com/)"}
     if api_key:
         headers["apiKey"] = api_key
 
@@ -225,12 +225,12 @@ def main():
         print(f"La NVD no devolvió datos para {item['id']}.")
         sys.exit(1)
 
-    out_path = os.path.join(ROOT, ".greenproof_cve_data.json")
+    out_path = os.path.join(ROOT, ".cve_data.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
     # Para que el workflow sepa qué id está procesando sin volver a parsear JSON.
-    with open(os.path.join(ROOT, ".greenproof_current_cve.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, ".cve_actual.txt"), "w", encoding="utf-8") as f:
         f.write(data["cve_id"])
 
     print(f"OK — datos de {data['cve_id']} guardados en {out_path}")

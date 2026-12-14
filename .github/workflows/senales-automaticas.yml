@@ -1,6 +1,6 @@
-name: GreenProof — señales automáticas (KEV / APT / enrichment)
+name: threat-intel-bulletins — señales automáticas (KEV / APT / enrichment)
 
-# Este workflow es distinto del de "greenproof.yml": ese abre un PR para que
+# Este workflow es distinto del de "writeup-semanal.yml": ese abre un PR para que
 # vos escribas tu propio análisis. Este otro NO abre PR — commitea directo
 # a main — porque todo lo que genera es 100% cita textual de una fuente
 # pública (CISA KEV, MITRE ATT&CK), sin ninguna interpretación agregada por
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: greenproof-intel
+  group: senales-automaticas
   cancel-in-progress: false
 
 jobs:
@@ -84,7 +84,7 @@ jobs:
         if: steps.run.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          git config user.name "greenproof-bot"
+          git config user.name "bulletins-bot"
           git config user.email "88945030+gonzalodiascenzi@users.noreply.github.com"
 
           KIND="${{ steps.run.outputs.kind }}"
@@ -92,7 +92,7 @@ jobs:
             enrich) MSG="Enriquecer writeup con novedad real de CISA KEV" ;;
             kev) MSG="Agregar alerta KEV (CISA) para CVE con explotación confirmada" ;;
             apt) MSG="Agregar perfil de actor (MITRE ATT&CK)" ;;
-            *) MSG="GreenProof: señal automática" ;;
+            *) MSG="threat-intel-bulletins: señal automática" ;;
           esac
 
           git add -A
