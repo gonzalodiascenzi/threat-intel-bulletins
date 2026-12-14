@@ -1999,6 +1999,11 @@
       "cve_id": "CVE-2014-6278",
       "drafted_at": "2026-12-14",
       "path": "threat-intel/kev/CVE-2014-6278.md"
+    },
+    {
+      "cve_id": "CVE-2017-1000353",
+      "drafted_at": "2026-12-14",
+      "path": "threat-intel/kev/CVE-2017-1000353.md"
     }
   ]
 }
