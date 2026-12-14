@@ -1994,6 +1994,11 @@
       "cve_id": "CVE-2025-61882",
       "drafted_at": "2026-12-14",
       "path": "threat-intel/kev/CVE-2025-61882.md"
+    },
+    {
+      "cve_id": "CVE-2014-6278",
+      "drafted_at": "2026-12-14",
+      "path": "threat-intel/kev/CVE-2014-6278.md"
     }
   ]
 }
