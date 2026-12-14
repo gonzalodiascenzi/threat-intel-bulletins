@@ -2009,6 +2009,11 @@
       "cve_id": "CVE-2015-7755",
       "drafted_at": "2026-12-14",
       "path": "threat-intel/kev/CVE-2015-7755.md"
+    },
+    {
+      "cve_id": "CVE-2025-21043",
+      "drafted_at": "2026-12-14",
+      "path": "threat-intel/kev/CVE-2025-21043.md"
     }
   ]
 }
