@@ -2019,6 +2019,11 @@
       "cve_id": "CVE-2025-4008",
       "drafted_at": "2026-12-15",
       "path": "threat-intel/kev/CVE-2025-4008.md"
+    },
+    {
+      "cve_id": "CVE-2025-32463",
+      "drafted_at": "2026-12-15",
+      "path": "threat-intel/kev/CVE-2025-32463.md"
     }
   ]
 }
