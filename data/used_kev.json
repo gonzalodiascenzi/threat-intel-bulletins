@@ -2029,6 +2029,11 @@
       "cve_id": "CVE-2025-59689",
       "drafted_at": "2026-12-15",
       "path": "threat-intel/kev/CVE-2025-59689.md"
+    },
+    {
+      "cve_id": "CVE-2026-142119",
+      "drafted_at": "2026-12-15",
+      "path": "threat-intel/kev/CVE-2026-142119.md"
     }
   ]
 }
