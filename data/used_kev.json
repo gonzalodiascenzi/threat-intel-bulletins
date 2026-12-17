@@ -2064,6 +2064,11 @@
       "cve_id": "CVE-2022-26771",
       "drafted_at": "2026-12-16",
       "path": "threat-intel/kev/CVE-2022-26771.md"
+    },
+    {
+      "cve_id": "CVE-2024-3157",
+      "drafted_at": "2026-12-17",
+      "path": "threat-intel/kev/CVE-2024-3157.md"
     }
   ]
 }
