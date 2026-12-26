@@ -2299,6 +2299,11 @@
       "cve_id": "CVE-2023-50224",
       "drafted_at": "2026-12-26",
       "path": "threat-intel/kev/CVE-2023-50224.md"
+    },
+    {
+      "cve_id": "CVE-2025-9377",
+      "drafted_at": "2026-12-26",
+      "path": "threat-intel/kev/CVE-2025-9377.md"
     }
   ]
 }
