@@ -2444,6 +2444,11 @@
       "cve_id": "CVE-2026-160619",
       "drafted_at": "2027-01-01",
       "path": "threat-intel/kev/CVE-2026-160619.md"
+    },
+    {
+      "cve_id": "CVE-2007-0671",
+      "drafted_at": "2027-01-01",
+      "path": "threat-intel/kev/CVE-2007-0671.md"
     }
   ]
 }
