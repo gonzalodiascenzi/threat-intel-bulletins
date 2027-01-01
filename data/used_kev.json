@@ -2449,6 +2449,11 @@
       "cve_id": "CVE-2007-0671",
       "drafted_at": "2027-01-01",
       "path": "threat-intel/kev/CVE-2007-0671.md"
+    },
+    {
+      "cve_id": "CVE-2013-3893",
+      "drafted_at": "2027-01-01",
+      "path": "threat-intel/kev/CVE-2013-3893.md"
     }
   ]
 }
