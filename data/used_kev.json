@@ -2464,6 +2464,11 @@
       "cve_id": "CVE-2020-25079",
       "drafted_at": "2027-01-01",
       "path": "threat-intel/kev/CVE-2020-25079.md"
+    },
+    {
+      "cve_id": "CVE-2022-40799",
+      "drafted_at": "2027-01-02",
+      "path": "threat-intel/kev/CVE-2022-40799.md"
     }
   ]
 }
